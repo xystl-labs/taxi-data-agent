@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taxi-data-agent"
+version = "0.1.0"
+description = "Auditable taxi data pipelines and an English analytics agent workspace"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pyspark==4.0.1", "duckdb>=1.4,<2", "pyarrow>=18,<27",
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "langgraph>=1,<2",
+  "sqlglot>=26,<31", "matplotlib>=3.9,<4", "httpx>=0.28,<1",
+  "python-dotenv>=1,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[project.scripts]
+taxi-agent = "taxi_data_agent.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+taxi_data_agent = ["static/*.html", "static/*.css", "static/*.js", "static/*.svg"]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore taxi revenue, trends, and anomalies with a data-backed analytics agent.">
+  <title>Taxi Data Agent · Analytics workspace</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#question">Skip to question</a>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="Taxi Data Agent home"><img src="/assets/favicon.svg" alt="" width="36" height="36"><span>taxi<span class="brand-light"> / data agent</span></span></a>
+  <button class="new-analysis" id="new-analysis"><span aria-hidden="true">＋</span> New analysis <kbd>⌘ K</kbd></button>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Workspace">
+    <button class="nav-item active" id="nav-agent" aria-current="page"><span class="nav-symbol" aria-hidden="true">✧</span> Ask the agent</button>
+    <button class="nav-item" id="dictionary-button"><span class="nav-symbol" aria-hidden="true">▤</span> Data dictionary</button>
+    <a class="nav-item" href="/docs" target="_blank" rel="noopener"><span class="nav-symbol" aria-hidden="true">↗</span> API reference</a>
+  </nav>
+  <div class="recent-section"><div class="nav-label">THIS SESSION</div><p class="recent-empty" id="recent-empty">Your questions will appear here.</p><div id="recent-list"></div></div>
+  <div class="sidebar-bottom"><div class="source-card"><span class="source-icon" aria-hidden="true">▥</span><div><strong id="dataset-name">Taxi dataset</strong><span id="dataset-range">Waiting for connection</span></div></div><div class="sidebar-caption"><span class="tiny-dot"></span> Local analytics workspace <span>v0.1</span></div></div>
+</aside>
+<div class="main-shell">
+  <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Taxi operations</strong></div><div class="topbar-actions"><span class="connection" id="connection-status"><span class="status-dot"></span><span id="connection-text">Connecting</span></span><button class="icon-button mobile-dictionary" id="mobile-dictionary" aria-label="Data dictionary" title="Data dictionary">▤</button><button class="icon-button" id="connection-button" aria-label="Connection settings" title="Connection settings">⚙</button></div></header>
+  <main id="main">
+    <section class="welcome" id="welcome">
+      <div class="eyebrow"><span></span> YOUR ANALYTICS COPILOT</div>
+      <h1>Your data.<br><em>A clearer picture.</em></h1>
+      <p class="intro">Explore taxi revenue, spot unusual days, and understand the numbers.<br class="desktop-break"> Ask a question. Get an answer grounded in your data.</p>
+      <div class="metrics" aria-label="Dataset overview">
+        <div class="metric"><span class="metric-label">Recorded trips <span aria-hidden="true">↗</span></span><strong id="trips-value">—</strong><span class="metric-note">Valid trips in the warehouse</span></div>
+        <div class="metric"><span class="metric-label">Observed days <span aria-hidden="true">▦</span></span><strong id="days-value">—</strong><span class="metric-note" id="days-note">Calendar coverage</span></div>
+        <div class="metric"><span class="metric-label">Flagged days <span aria-hidden="true">⌁</span></span><strong id="anomalies-value">—</strong><span class="metric-note">Revenue outside its historical range</span></div>
+      </div>
+    </section>
+    <div class="service-notice" id="service-notice" role="status" hidden></div>
+    <section class="conversation" id="conversation" aria-label="Analysis conversation" aria-live="polite" aria-relevant="additions"></section>
+    <section class="ask-section" aria-label="Ask the data agent">
+      <form id="question-form" class="composer">
+        <label class="composer-label" for="question"><span class="agent-mark" aria-hidden="true">✧</span> What would you like to explore?</label>
+        <textarea id="question" name="question" rows="2" maxlength="2000" placeholder="e.g. How much revenue did we collect in January 2025?" required></textarea>
+        <div class="composer-footer"><div class="composer-context"><span class="status-dot"></span><span id="mode-label">Checking workspace</span><span class="composer-divider">·</span><span>Read-only access</span></div><div class="composer-controls"><span class="keyboard-hint">Enter to ask</span><button type="button" class="stop-button" id="stop-button" hidden>Stop</button><button class="send-button" id="send-button" type="submit" aria-label="Send question"><span>Ask agent</span><span aria-hidden="true">↗</span></button></div></div>
+      </form>
+      <div class="under-composer"><span id="input-hint">Use explicit dates. Each question is analyzed independently.</span><span id="character-count">0 / 2,000</span></div>
+    </section>
+    <section class="suggestions" id="suggestions" aria-label="Suggested questions">
+      <div class="section-caption">A GOOD PLACE TO START <span>Choose a question to explore</span></div>
+      <div class="suggestion-grid">
+        <button class="suggestion" data-question="What was the total revenue in January 2025?"><span class="suggestion-icon">↗</span><strong>Follow the revenue</strong><span>How much did we collect in January 2025?</span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+        <button class="suggestion" data-question="Plot daily revenue for January 2025."><span class="suggestion-icon">⌁</span><strong>See the bigger picture</strong><span>Chart daily revenue over January 2025.</span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+        <button class="suggestion" data-question="Which dates have revenue anomalies?"><span class="suggestion-icon">◎</span><strong>Find the unusual days</strong><span>Which dates stand out from the usual pattern?</span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+    <footer class="page-footer"><span>Built on your data. Backed by evidence.</span><span>Revenue is passenger charges, not driver profit.</span></footer>
+  </main>
+</div>
+<dialog id="connection-dialog" aria-labelledby="connection-title"><div class="dialog-heading"><h2 id="connection-title">Workspace connection</h2><button class="icon-button" data-close="connection-dialog" aria-label="Close connection settings">×</button></div><p>The interface connects to the analytics service on this computer.</p><form id="connection-form"><label for="access-token">Service access token <span class="muted">(optional)</span></label><input id="access-token" type="password" autocomplete="off" placeholder="Only if TAXI_API_TOKEN is configured"><p class="field-help">Held in this tab's memory only. This is not your model provider API key.</p><p id="connection-feedback" role="status"></p><button class="primary-button" type="submit">Connect to workspace</button></form></dialog>
+<dialog id="dictionary-dialog" class="dictionary-dialog" aria-labelledby="dictionary-title"><div class="dialog-heading"><h2 id="dictionary-title">Know your metrics</h2><button class="icon-button" data-close="dictionary-dialog" aria-label="Close data dictionary">×</button></div><p>The definitions behind every answer.</p><div id="dictionary-content"></div></dialog>
+</body>
+</html>

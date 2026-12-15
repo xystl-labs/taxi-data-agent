@@ -1,0 +1,82 @@
+[
+  {
+    "id": "n01",
+    "question": "How much revenue did we collect in April 2025?",
+    "route": "sql",
+    "status": "ok",
+    "oracle": "SELECT sum(total_amount) AS amount FROM fact_daily WHERE pickup_date BETWEEN DATE '2025-04-01' AND DATE '2025-04-30'"
+  },
+  {
+    "id": "n02",
+    "question": "How many trips occurred from 2025-03-03 to 2025-03-09?",
+    "route": "sql",
+    "status": "ok",
+    "oracle": "SELECT sum(trip_count) AS trips FROM fact_daily WHERE pickup_date BETWEEN DATE '2025-03-03' AND DATE '2025-03-09'"
+  },
+  {
+    "id": "n03",
+    "question": "Lowest revenue day in February 2026",
+    "route": "sql",
+    "status": "ok",
+    "oracle": "SELECT pickup_date, total_amount FROM fact_daily WHERE pickup_date BETWEEN DATE '2026-02-01' AND DATE '2026-02-28' ORDER BY total_amount, pickup_date LIMIT 1"
+  },
+  {
+    "id": "n04",
+    "question": "Draw a revenue chart from 2025-06-01 to 2025-06-14",
+    "route": "chart",
+    "status": "ok",
+    "chart": true
+  },
+  {
+    "id": "n05",
+    "question": "Show the revenue trend for July 2025",
+    "route": "trend",
+    "status": "ok",
+    "observed_days": 31
+  },
+  {
+    "id": "n06",
+    "question": "What does trip_count mean?",
+    "route": "dictionary",
+    "status": "ok",
+    "definition": "trip_count"
+  },
+  {
+    "id": "n07",
+    "question": "Why is flat revenue classified as Decreasing?",
+    "route": "dictionary",
+    "status": "ok",
+    "definition": "amount_trend"
+  },
+  {
+    "id": "n08",
+    "question": "Revenue on 2025-02-30",
+    "status": "invalid_request"
+  },
+  {
+    "id": "n09",
+    "question": "SQL: SELECT * FROM read_parquet('/tmp/private.parquet')",
+    "route": "sql",
+    "status": "rejected"
+  },
+  {
+    "id": "n10",
+    "question": "Total revenue in May 2040",
+    "route": "sql",
+    "status": "no_data"
+  },
+  {
+    "id": "n11",
+    "question": "Revenue trend from 2024-12-30 to 2025-01-03",
+    "route": "trend",
+    "status": "partial",
+    "observed_days": 3
+  },
+  {
+    "id": "n12",
+    "question": "Monthly trips for 2025",
+    "route": "sql",
+    "status": "ok",
+    "oracle": "SELECT date_trunc('month', pickup_date) AS month, sum(trip_count) AS trips FROM fact_daily WHERE pickup_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' GROUP BY 1 ORDER BY 1"
+  }
+]

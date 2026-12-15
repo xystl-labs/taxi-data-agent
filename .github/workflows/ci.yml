@@ -1,0 +1,30 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: pip install -r requirements-lock.txt
+      - run: pip install --no-deps .
+      - run: ruff check src tests scripts
+      - run: ruff format --check src tests scripts
+      - run: pytest -q
+      - run: docker compose -f compose.demo.yaml build
+      - run: docker compose -f compose.demo.yaml run --rm --entrypoint python pipeline scripts/generate_demo.py
+      - run: docker compose -f compose.demo.yaml run --rm pipeline etl
+      - run: docker compose -f compose.demo.yaml run --rm pipeline train
+      - run: docker compose -f compose.demo.yaml run --rm pipeline warehouse
+      - run: docker compose -f compose.demo.yaml run --rm pipeline --suite demo evaluate
+      - run: docker compose -f compose.demo.yaml up -d --wait api
+      - run: python scripts/smoke_http.py --url http://127.0.0.1:8001
+      - if: always()
+        run: docker compose -f compose.demo.yaml down

@@ -1,0 +1,28 @@
+# Standalone Docker verification with synthetic data and no provider credentials.
+name: taxi-data-agent-demo
+services:
+  api:
+    image: taxi-data-agent:demo
+    build: .
+    environment:
+      TAXI_CONFIG: configs/demo.toml
+      TAXI_AGENT_MODE: rules
+    ports:
+      - "127.0.0.1:${TAXI_HTTP_PORT:-8001}:8000"
+    volumes:
+      - demo_data:/app/data/demo:ro
+      - demo_reports:/app/reports/demo
+  pipeline:
+    image: taxi-data-agent:demo
+    build: .
+    profiles: [pipeline]
+    entrypoint: ["python", "scripts/run.py", "--config", "configs/demo.toml"]
+    command: ["etl"]
+    healthcheck:
+      disable: true
+    volumes:
+      - demo_data:/app/data/demo
+      - demo_reports:/app/reports/demo
+volumes:
+  demo_data:
+  demo_reports:

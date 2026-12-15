@@ -1,0 +1,14 @@
+# Paths are relative to the project root, never to the configuration directory.
+[pipeline]
+raw_dir = "data/raw"
+processed_dir = "data/processed"
+reports_dir = "reports"
+start_date = "2025-01-01"
+end_date = "2026-05-31"
+train_end = "2025-12-31"
+validation_start = "2025-10-01"
+timezone = "America/New_York"
+spark_master = "local[2]"
+driver_memory = "2g"
+high_amount_threshold = 1000.0
+

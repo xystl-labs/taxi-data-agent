@@ -1,0 +1,854 @@
+{
+  "validated_at": "2026-12-14T13:43:42.704062+00:00",
+  "run_id": "20261214T075521Z-1f2491cb",
+  "data_fingerprint_sha256": "938516bf63ae72b51b653c7c5a6670f2d8e3346c94d6f6674dac0b447da60444",
+  "input_files": 17,
+  "raw_files_unchanged": true,
+  "original_notebook_unchanged": true,
+  "original_guide_unchanged": true,
+  "python": "3.12.7",
+  "spark": "4.0.1",
+  "quality": {
+    "raw_rows": 67721884,
+    "missing_pickup": 0,
+    "outside_date_range": 38,
+    "invalid_amount": 0,
+    "missing_dropoff": 0,
+    "reversed_time": 2240,
+    "negative_amount": 1092052,
+    "high_amount": 127,
+    "is_valid": 67719606,
+    "rejected_rows": 2278
+  },
+  "gold": {
+    "calendar_days": 516,
+    "missing_days": 0,
+    "anomaly_days": 9
+  },
+  "modeling": {
+    "run_id": "20261214T075521Z-1f2491cb",
+    "counts": {
+      "train": 357,
+      "test": 151,
+      "tuning_train": 265,
+      "validation": 92
+    },
+    "feature_columns": [
+      "previous_day_amount",
+      "amount_lag_2",
+      "amount_lag_7",
+      "previous_day_trend",
+      "previous_week_trend",
+      "mean_amount_7d",
+      "day_of_week",
+      "month"
+    ],
+    "label_mapping": {
+      "Decreasing": 0,
+      "Increasing": 1
+    },
+    "split": {
+      "train_end": "2025-12-31",
+      "validation_start": "2025-10-01",
+      "test_end": "2026-05-31"
+    },
+    "protocol": "Rolling one-day prediction with previous observed actuals; NOT a 151-day open-loop forecast",
+    "parameter_selection": "macro F1 on the final 2025 validation period only; tie prefers shallow tree",
+    "validation_scores": [
+      {
+        "max_depth": 3,
+        "n": 92,
+        "accuracy": 0.6956521739130435,
+        "macro_precision": 0.6971428571428572,
+        "macro_recall": 0.6956521739130435,
+        "macro_f1": 0.6950757575757576,
+        "confusion_matrix": [
+          [
+            34,
+            12
+          ],
+          [
+            16,
+            30
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.68,
+            "recall": 0.7391304347826086,
+            "f1": 0.7083333333333334,
+            "support": 46
+          },
+          "Increasing": {
+            "precision": 0.7142857142857143,
+            "recall": 0.6521739130434783,
+            "f1": 0.6818181818181819,
+            "support": 46
+          }
+        }
+      },
+      {
+        "max_depth": 5,
+        "n": 92,
+        "accuracy": 0.8043478260869565,
+        "macro_precision": 0.8049242424242424,
+        "macro_recall": 0.8043478260869565,
+        "macro_f1": 0.8042553191489362,
+        "confusion_matrix": [
+          [
+            36,
+            10
+          ],
+          [
+            8,
+            38
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.8181818181818182,
+            "recall": 0.782608695652174,
+            "f1": 0.8,
+            "support": 46
+          },
+          "Increasing": {
+            "precision": 0.7916666666666666,
+            "recall": 0.8260869565217391,
+            "f1": 0.8085106382978724,
+            "support": 46
+          }
+        }
+      },
+      {
+        "max_depth": 7,
+        "n": 92,
+        "accuracy": 0.8152173913043478,
+        "macro_precision": 0.8153664302600472,
+        "macro_recall": 0.8152173913043479,
+        "macro_f1": 0.815195557131041,
+        "confusion_matrix": [
+          [
+            38,
+            8
+          ],
+          [
+            9,
+            37
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.8085106382978723,
+            "recall": 0.8260869565217391,
+            "f1": 0.8172043010752688,
+            "support": 46
+          },
+          "Increasing": {
+            "precision": 0.8222222222222222,
+            "recall": 0.8043478260869565,
+            "f1": 0.8131868131868132,
+            "support": 46
+          }
+        }
+      }
+    ],
+    "selected_depth": 7,
+    "fixed_baseline_depth": 5,
+    "train_decision_tree": {
+      "n": 357,
+      "accuracy": 0.9047619047619048,
+      "macro_precision": 0.9068779224061672,
+      "macro_recall": 0.9042723505775991,
+      "macro_f1": 0.9045454545454545,
+      "confusion_matrix": [
+        [
+          170,
+          11
+        ],
+        [
+          23,
+          153
+        ]
+      ],
+      "label_order": [
+        "Decreasing",
+        "Increasing"
+      ],
+      "per_class": {
+        "Decreasing": {
+          "precision": 0.8808290155440415,
+          "recall": 0.9392265193370166,
+          "f1": 0.9090909090909092,
+          "support": 181
+        },
+        "Increasing": {
+          "precision": 0.9329268292682927,
+          "recall": 0.8693181818181818,
+          "f1": 0.9,
+          "support": 176
+        }
+      }
+    },
+    "test": {
+      "decision_tree": {
+        "n": 151,
+        "accuracy": 0.7880794701986755,
+        "macro_precision": 0.7931372549019609,
+        "macro_recall": 0.7885087719298246,
+        "macro_f1": 0.7873239436619718,
+        "confusion_matrix": [
+          [
+            64,
+            11
+          ],
+          [
+            21,
+            55
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.7529411764705882,
+            "recall": 0.8533333333333334,
+            "f1": 0.7999999999999999,
+            "support": 75
+          },
+          "Increasing": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7236842105263158,
+            "f1": 0.7746478873239436,
+            "support": 76
+          }
+        }
+      },
+      "decision_tree_baseline": {
+        "n": 151,
+        "accuracy": 0.8543046357615894,
+        "macro_precision": 0.860427807486631,
+        "macro_recall": 0.8547368421052632,
+        "macro_f1": 0.8537852112676056,
+        "confusion_matrix": [
+          [
+            69,
+            6
+          ],
+          [
+            16,
+            60
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.8117647058823529,
+            "recall": 0.92,
+            "f1": 0.8625,
+            "support": 75
+          },
+          "Increasing": {
+            "precision": 0.9090909090909091,
+            "recall": 0.7894736842105263,
+            "f1": 0.8450704225352113,
+            "support": 76
+          }
+        }
+      },
+      "majority": {
+        "n": 151,
+        "accuracy": 0.4966887417218543,
+        "macro_precision": 0.24834437086092714,
+        "macro_recall": 0.5,
+        "macro_f1": 0.331858407079646,
+        "confusion_matrix": [
+          [
+            75,
+            0
+          ],
+          [
+            76,
+            0
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.4966887417218543,
+            "recall": 1.0,
+            "f1": 0.663716814159292,
+            "support": 75
+          },
+          "Increasing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 76
+          }
+        }
+      },
+      "previous_day": {
+        "n": 151,
+        "accuracy": 0.609271523178808,
+        "macro_precision": 0.6092488592488592,
+        "macro_recall": 0.6092105263157894,
+        "macro_f1": 0.6092029653024522,
+        "confusion_matrix": [
+          [
+            45,
+            30
+          ],
+          [
+            29,
+            47
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.6081081081081081,
+            "recall": 0.6,
+            "f1": 0.6040268456375839,
+            "support": 75
+          },
+          "Increasing": {
+            "precision": 0.6103896103896104,
+            "recall": 0.618421052631579,
+            "f1": 0.6143790849673204,
+            "support": 76
+          }
+        }
+      },
+      "previous_week": {
+        "n": 151,
+        "accuracy": 0.7682119205298014,
+        "macro_precision": 0.7686357243319268,
+        "macro_recall": 0.7680701754385966,
+        "macro_f1": 0.7680491551459294,
+        "confusion_matrix": [
+          [
+            56,
+            19
+          ],
+          [
+            16,
+            60
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.7777777777777778,
+            "recall": 0.7466666666666667,
+            "f1": 0.761904761904762,
+            "support": 75
+          },
+          "Increasing": {
+            "precision": 0.759493670886076,
+            "recall": 0.7894736842105263,
+            "f1": 0.7741935483870968,
+            "support": 76
+          }
+        }
+      }
+    },
+    "assignment_reference": {
+      "test": {
+        "n": 151,
+        "accuracy": 0.8543046357615894,
+        "macro_precision": 0.860427807486631,
+        "macro_recall": 0.8547368421052632,
+        "macro_f1": 0.8537852112676056,
+        "confusion_matrix": [
+          [
+            69,
+            6
+          ],
+          [
+            16,
+            60
+          ]
+        ],
+        "label_order": [
+          "Decreasing",
+          "Increasing"
+        ],
+        "per_class": {
+          "Decreasing": {
+            "precision": 0.8117647058823529,
+            "recall": 0.92,
+            "f1": 0.8625,
+            "support": 75
+          },
+          "Increasing": {
+            "precision": 0.9090909090909091,
+            "recall": 0.7894736842105263,
+            "f1": 0.8450704225352113,
+            "support": 76
+          }
+        }
+      },
+      "max_depth": 5,
+      "note": "Date-filter-only raw sums; canonical label mapping matches saved notebook. Not cleaned-data result."
+    },
+    "limitations": [
+      "One chronological holdout, not independent multi-period backtesting",
+      "Offline historical replay assumes prior-day records available before prediction",
+      "Anomaly thresholds are heuristic, with no labeled anomaly ground truth"
+    ]
+  },
+  "agent_evaluation": {
+    "mode": "rules",
+    "evaluator_version": "2-values-and-coverage",
+    "suite": "questions",
+    "suite_sha256": "672e5d8c29fc94791e9f20ee5a694b680baeb8c68ba41bd4c0ab7f07e7622c72",
+    "configured_model": null,
+    "provider_host": null,
+    "evaluated_at": "2026-12-14 09:34:39.055774+00:00",
+    "total": 28,
+    "passed": 28,
+    "plan_source_counts": {
+      "explicit_sql": 3,
+      "rules": 10,
+      "table_router": 1,
+      "tool_router": 12
+    },
+    "repair_attempts": 0,
+    "scope": "Versioned supported questions, numerical oracles, retrieval, safety, missing data and chart artifacts. Not a general-language benchmark."
+  },
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 45
+  },
+  "checks": {
+    "ruff": "passed after English UI update",
+    "format": "passed after English UI update",
+    "http_health": "UI browser check passed after English UI startup; llm mode",
+    "http_agent_query": "Browser English query matched January 2025 revenue: 89002172.62",
+    "chart_render": "visually inspected",
+    "synthetic_pipeline": "ETL, training and warehouse completed; one missing date preserved",
+    "git_ignore_audit": "passed: 66 candidate files, no local datasets or secrets included; project Git repository not initialized",
+    "compose_and_ci_yaml": "Compose configs checked; original container pipeline agent-run and English container update owner-run passed; remote CI pending",
+    "local_document_links": "checked during English UI update",
+    "http_native": {
+      "url": "http://127.0.0.1:8000",
+      "health": {
+        "status": "ok",
+        "run_id": "20261214T075521Z-1f2491cb",
+        "agent_mode": "llm"
+      },
+      "checks": {
+        "health": "passed",
+        "agent_amount": "passed",
+        "write_sql_rejected": "passed",
+        "chart_http": "passed"
+      }
+    },
+    "original_files": "notebook and guide SHA256 matched original values after container validation",
+    "http_docker": {
+      "url": "http://127.0.0.1:8001",
+      "health": {
+        "status": "ok",
+        "run_id": "20261214T090807Z-a9baf7d3",
+        "agent_mode": "rules",
+        "dataset": "Synthetic demo",
+        "start_date": "2025-01-01",
+        "end_date": "2026-05-31"
+      },
+      "checks": {
+        "health": "passed",
+        "agent_amount": "passed",
+        "write_sql_rejected": "passed",
+        "chart_http": "passed"
+      }
+    }
+  },
+  "not_verified": [
+    "Remote CI: repository not pushed",
+    "Full real-data Docker pipeline: only synthetic pipeline run in containers",
+    "Other container CPU architectures and public production deployment"
+  ],
+  "llm_evaluation": {
+    "mode": "llm",
+    "evaluator_version": "2-values-and-coverage",
+    "suite": "questions",
+    "suite_sha256": "672e5d8c29fc94791e9f20ee5a694b680baeb8c68ba41bd4c0ab7f07e7622c72",
+    "configured_model": "default",
+    "provider_host": "soclaas-api.comp.nus.edu.sg",
+    "evaluated_at": "2026-12-14 09:35:18.125438+00:00",
+    "total": 28,
+    "passed": 28,
+    "plan_source_counts": {
+      "availability_precheck": 1,
+      "explicit_sql": 3,
+      "llm": 9,
+      "table_router": 1,
+      "tool_router": 12
+    },
+    "repair_attempts": 0,
+    "scope": "Versioned supported questions, numerical oracles, retrieval, safety, missing data and chart artifacts. Not a general-language benchmark."
+  },
+  "known_limitations": [
+    "The provider default model is an alias; its backend may change",
+    "No independent blind benchmark or repeated LLM stability study",
+    "Live evaluation used zero SQL repair attempts; bounded repair branches tested with mocks",
+    "Relative dates require an explicit calendar range",
+    "English core 28/28 and additional 12/12 are hybrid-system development results, with 13 initial model-planned cases; historical wording scores are recorded separately"
+  ],
+  "llm_evaluation_history": [
+    {
+      "passed": 24,
+      "total": 28,
+      "evaluated_at": "2026-12-14 08:38:26.681748+00:00",
+      "note": "Earlier planner workflow; retained timestamped reports."
+    }
+  ],
+  "llm_additional_evaluation": {
+    "mode": "llm",
+    "evaluator_version": "2-values-and-coverage",
+    "suite": "additional",
+    "suite_sha256": "b8ed77f60aac4ed17670121ea64e5824654d298deb7edfec0a4c2d122f833f79",
+    "configured_model": "default",
+    "provider_host": "soclaas-api.comp.nus.edu.sg",
+    "evaluated_at": "2026-12-14 09:35:11.032575+00:00",
+    "total": 12,
+    "passed": 12,
+    "plan_source_counts": {
+      "availability_precheck": 1,
+      "explicit_sql": 1,
+      "llm": 4,
+      "tool_router": 5
+    },
+    "repair_attempts": 0,
+    "scope": "Versioned supported questions, numerical oracles, retrieval, safety, missing data and chart artifacts. Not a general-language benchmark."
+  },
+  "docker_validation": {
+    "validated_at": "2026-12-14T09:14:46.748807+00:00",
+    "platform": "Docker Desktop 4.102.0; Engine 29.10.1; Linux ARM64",
+    "compose_file": "compose.demo.yaml",
+    "compose_project": "taxi-data-agent-demo",
+    "dataset": "synthetic only",
+    "run_id": "20261214T090807Z-a9baf7d3",
+    "image": {
+      "id": "sha256:c4ac206fafd746764fc585e732f13903c9d39597c283f17a2c5bf978e0f97f69",
+      "architecture": "arm64",
+      "os": "linux",
+      "user": "taxi"
+    },
+    "stages": {
+      "build": "passed",
+      "generate_demo": "passed",
+      "etl": "passed",
+      "train": "passed",
+      "warehouse": "passed",
+      "healthcheck": "passed"
+    },
+    "quality": {
+      "raw_rows": 15450,
+      "missing_pickup": 0,
+      "outside_date_range": 0,
+      "invalid_amount": 0,
+      "missing_dropoff": 0,
+      "reversed_time": 1,
+      "negative_amount": 17,
+      "high_amount": 0,
+      "is_valid": 15449,
+      "rejected_rows": 1
+    },
+    "gold": {
+      "calendar_days": 516,
+      "missing_days": 1,
+      "anomaly_days": 1
+    },
+    "training_counts": {
+      "train": 348,
+      "test": 151,
+      "tuning_train": 256,
+      "validation": 92
+    },
+    "tables": {
+      "fact_daily": 516,
+      "dim_date": 516,
+      "fact_prediction": 755
+    },
+    "agent_evaluation": {
+      "mode": "rules",
+      "evaluator_version": "2-values-and-coverage",
+      "suite": "demo",
+      "suite_sha256": "3b44352a0251889c2966947cc33bc80fd069fc6e8eeef2227f26b0b425c88d8d",
+      "configured_model": null,
+      "provider_host": null,
+      "evaluated_at": "2026-12-14 09:12:13.442684+00:00",
+      "total": 10,
+      "passed": 10,
+      "plan_source_counts": {
+        "explicit_sql": 1,
+        "rules": 5,
+        "tool_router": 4
+      },
+      "repair_attempts": 0,
+      "scope": "Versioned supported questions, numerical oracles, retrieval, safety, missing data and chart artifacts. Not a general-language benchmark."
+    },
+    "http": {
+      "url": "http://127.0.0.1:8001",
+      "health": {
+        "status": "ok",
+        "run_id": "20261214T090807Z-a9baf7d3",
+        "agent_mode": "rules"
+      },
+      "checks": {
+        "health": "passed",
+        "agent_amount": "passed",
+        "write_sql_rejected": "passed",
+        "chart_http": "passed"
+      }
+    },
+    "runtime_checks": {
+      "uid": 10001,
+      "env_file_absent": true,
+      "database_mount_readonly": true,
+      "reports_writable": true
+    },
+    "initial_core_suite_on_demo": {
+      "passed": 25,
+      "total": 28,
+      "note": "Core suite expects complete real-data coverage; q02/q07/q08 correctly returned partial on the deliberately incomplete synthetic dataset. Original result retained."
+    },
+    "demo_suite_initial": {
+      "passed": 9,
+      "total": 10,
+      "note": "Missing-date chart returned ok; fixed to partial without changing demo suite expectations."
+    },
+    "logs_sha256": {
+      "docker-demo-build.log": "6da154b28b00c795a4406050bf3f9b016ef4d4b60d0ce886caf1ec825583df59",
+      "docker-demo-etl.log": "912826237eac955c3b717c1ff7e7609052d4111bed20de0194a3f824d56ea185",
+      "docker-demo-train.log": "e8d97590c8af42320701ee486bcdd1f64148ddb78546a30e0bc0cb31f3635f63",
+      "docker-demo-warehouse.log": "503c9a1a5d2614fbb80b9086ded0a700b3c2b1bced8d9752c82bc9bdf9d24f60",
+      "docker-demo-evaluate.log": "bbdc69acef8db772368f4dc4bf57f9991feeb079a6eea5958345de52a8514046",
+      "docker-demo-evaluate-final.log": "e061693eb8cc9c038a2ba9986a5230846736fd0583836948818981fd8b913c05"
+    },
+    "limitations": [
+      "Real-data full Docker pipeline not rerun",
+      "Only Linux ARM64 container tested",
+      "No public deployment or remote CI execution"
+    ]
+  },
+  "historical_agent_results": [
+    {
+      "language": "previous mixed-language suites",
+      "results": {
+        "agent_evaluation": {
+          "mode": "rules",
+          "passed": 28,
+          "total": 28,
+          "scope": "Versioned supported questions, numerical oracles, retrieval, safety, missing data and chart artifacts. Not a general-language benchmark."
+        },
+        "llm_evaluation": {
+          "mode": "llm",
+          "evaluator_version": "2-values-and-coverage",
+          "suite": "questions",
+          "suite_sha256": "0d4df1254eca5d555a1ec4ad9df9ebe9b386f556d0f9f48305b0229c212be299",
+          "configured_model": "default",
+          "provider_host": "soclaas-api.comp.nus.edu.sg",
+          "evaluated_at": "2026-12-14 08:50:44.675123+00:00",
+          "total": 28,
+          "passed": 28,
+          "plan_source_counts": {
+            "availability_precheck": 1,
+            "explicit_sql": 3,
+            "llm": 9,
+            "table_router": 1,
+            "tool_router": 12
+          },
+          "repair_attempts": 0,
+          "scope": "Versioned supported questions, numerical oracles, retrieval, safety, missing data and chart artifacts. Not a general-language benchmark.",
+          "failed_cases": []
+        },
+        "llm_additional_evaluation": {
+          "mode": "llm",
+          "evaluator_version": "2-values-and-coverage",
+          "suite": "additional",
+          "suite_sha256": "951299c79ece7964a67dc77a3e3ef627d5320d6813699cd2d7bd14f04393400b",
+          "configured_model": "default",
+          "provider_host": "soclaas-api.comp.nus.edu.sg",
+          "evaluated_at": "2026-12-14 08:52:39.584412+00:00",
+          "total": 12,
+          "passed": 12,
+          "plan_source_counts": {
+            "availability_precheck": 1,
+            "explicit_sql": 1,
+            "llm": 4,
+            "tool_router": 5
+          },
+          "repair_attempts": 0,
+          "scope": "Versioned supported questions, numerical oracles, retrieval, safety, missing data and chart artifacts. Not a general-language benchmark."
+        }
+      }
+    }
+  ],
+  "ui_validation": {
+    "url": "http://127.0.0.1:8000/",
+    "language": "English",
+    "frontend": "Packaged HTML/CSS/JavaScript served by FastAPI",
+    "verified": [
+      "Live dataset overview: 67,719,606 trips, 516 observed days, 9 flagged days",
+      "Suggested January 2025 revenue question: 89,002,172.62 USD",
+      "Expandable executed SQL and date coverage",
+      "Daily revenue chart rendered with a download link",
+      "English metric dictionary",
+      "No-data response for 2040",
+      "New analysis clears session history",
+      "Desktop layout at 1360px and mobile layout at 390px without horizontal overflow",
+      "No browser console errors in the exercised flow",
+      "Public UI shell does not bypass data/chart/API authentication"
+    ],
+    "automated_tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 45
+    },
+    "browser": "In-app browser; desktop and mobile viewport checks",
+    "limitations": [
+      "Questions are independent; visible history is not model conversation memory",
+      "Stopping cancels the browser wait, not an already running server request",
+      "Session history and optional service token are memory-only",
+      "Full keyboard/screen-reader accessibility audit not performed"
+    ],
+    "assets_sha256": {
+      "src/taxi_data_agent/static/app.css": "986035c885f29093e42196df7b03d3a4387f850da7c8968e129da753725af16f",
+      "src/taxi_data_agent/static/app.js": "98a7f038b42fbc58d6444e2cfd217955f470f83432f053b68d613376e6649d00",
+      "src/taxi_data_agent/static/favicon.svg": "2c0fb6e06b07b7439032e9b64963d4980cf95b870d82d4b56f3321ae4544c25a",
+      "src/taxi_data_agent/static/index.html": "8dfa2521a797706dbc0f64431c1b6ad5e36e171c0eb142def365e9c05a29d037"
+    },
+    "docker_update": {
+      "status": "passed",
+      "execution": "Project owner ran the Docker commands manually and confirmed results in the project conversation",
+      "recorded_at": "2026-12-14T13:43:42.704062+00:00",
+      "dataset": "synthetic demo",
+      "agent_mode": "rules",
+      "image_build": "Owner confirmed Built",
+      "warehouse_tables": {
+        "fact_daily": 516,
+        "dim_date": 516,
+        "fact_prediction": 755
+      },
+      "agent_evaluation": {
+        "suite": "demo",
+        "language": "English",
+        "total": 10,
+        "passed": 10,
+        "evidence": "Owner confirmed terminal summary; container report not independently exported during this update"
+      },
+      "health": "Owner confirmed Healthy",
+      "ui": "Owner opened port 8001 and confirmed an Agent answer",
+      "http": {
+        "url": "http://127.0.0.1:8001",
+        "health": {
+          "status": "ok",
+          "run_id": "20261214T090807Z-a9baf7d3",
+          "agent_mode": "rules",
+          "dataset": "Synthetic demo",
+          "start_date": "2025-01-01",
+          "end_date": "2026-05-31"
+        },
+        "checks": {
+          "health": "passed",
+          "agent_amount": "passed",
+          "write_sql_rejected": "passed",
+          "chart_http": "passed"
+        }
+      },
+      "http_report_sha256": "3d242de40b0f5eb1cb511db885e6c59a390fea10fff65f5efc57f9fea623a177",
+      "http_report_modified_at": "2026-12-14T13:40:39.978890+00:00",
+      "scope": "Build and English UI update accepted on existing synthetic pipeline artifacts; no full real-data container rerun or remote CI claim"
+    }
+  },
+  "english_docker_validation": {
+    "status": "passed",
+    "execution": "Project owner ran the Docker commands manually and confirmed results in the project conversation",
+    "recorded_at": "2026-12-14T13:43:42.704062+00:00",
+    "dataset": "synthetic demo",
+    "agent_mode": "rules",
+    "image_build": "Owner confirmed Built",
+    "warehouse_tables": {
+      "fact_daily": 516,
+      "dim_date": 516,
+      "fact_prediction": 755
+    },
+    "agent_evaluation": {
+      "suite": "demo",
+      "language": "English",
+      "total": 10,
+      "passed": 10,
+      "evidence": "Owner confirmed terminal summary; container report not independently exported during this update"
+    },
+    "health": "Owner confirmed Healthy",
+    "ui": "Owner opened port 8001 and confirmed an Agent answer",
+    "http": {
+      "url": "http://127.0.0.1:8001",
+      "health": {
+        "status": "ok",
+        "run_id": "20261214T090807Z-a9baf7d3",
+        "agent_mode": "rules",
+        "dataset": "Synthetic demo",
+        "start_date": "2025-01-01",
+        "end_date": "2026-05-31"
+      },
+      "checks": {
+        "health": "passed",
+        "agent_amount": "passed",
+        "write_sql_rejected": "passed",
+        "chart_http": "passed"
+      }
+    },
+    "http_report_sha256": "3d242de40b0f5eb1cb511db885e6c59a390fea10fff65f5efc57f9fea623a177",
+    "http_report_modified_at": "2026-12-14T13:40:39.978890+00:00",
+    "scope": "Build and English UI update accepted on existing synthetic pipeline artifacts; no full real-data container rerun or remote CI claim"
+  },
+  "release_preflight": {
+    "status": "local checks passed; remote URL, visibility and publication approval pending",
+    "recorded_at": "2026-12-14T13:43:42.704062+00:00",
+    "project_git_initialized": false,
+    "remote_configured": false,
+    "pushed": false,
+    "dependency_consistency": "pip check passed",
+    "python_requirement": "Corrected to >=3.12,<3.14 because locked numpy 2.5.5 requires >=3.12; tested runtime remains Python 3.12",
+    "lint": "passed",
+    "format": "passed",
+    "javascript_syntax": "passed",
+    "standalone_offline_wheel": "Not rerun successfully: local environment lacks setuptools/wheel. Owner-confirmed Docker build uses isolated build dependencies and succeeded.",
+    "test_scope": "Existing 45-test English UI result retained; only docs, ignore patterns and packaging metadata changed during preflight",
+    "publication_checklist": "docs/release-checklist.md",
+    "candidate_files": 72,
+    "credential_and_data_audit": "No real credential values, common token patterns, datasets or model artifacts in the publication candidates"
+  }
+}
