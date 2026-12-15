@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "taxi-data-agent"
 version = "0.1.0"
-description = "Auditable taxi data pipelines and an English analytics agent workspace"
+description = "Taxi data pipelines, revenue trend models, and a conversational analytics agent"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [

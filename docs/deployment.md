@@ -45,9 +45,9 @@ Raw input is mounted read-only. The API's processed-data volume is read-only; re
 
 The original Docker acceptance on 2026-12-14 used Docker Desktop 4.102.0 / Engine 29.10.1 on Linux ARM64. Batch `20261214T090807Z-a9baf7d3` contained 15,450 synthetic trips, 15,449 valid trips, 516 calendar days with one missing day, and 755 model predictions. Build, ETL, training, warehousing, health checks, 10 demo cases, and HTTP checks passed. UID 10001, absence of `.env`, read-only data, and writable reports were checked.
 
-The English UI update has its own validation record in [validation-summary.json](validation-summary.json). Historical images/reports do not automatically verify later changes. Real-data full container reprocessing, other CPU architectures, and public deployment remain outside the verified scope.
+The UI update has its own validation record in [validation-summary.json](validation-summary.json). Historical images/reports do not automatically verify later changes. Real-data full container reprocessing, other CPU architectures, and public deployment remain outside the verified scope.
 
-The English UI container update was subsequently completed manually by the project owner. They confirmed a successful build, warehouse counts of 516 daily facts / 516 dates / 755 predictions, 10/10 English demo cases, a healthy container, and a working UI answer on port 8001. The local `reports/http-smoke-8001.json` also records successful health, numerical consistency, write rejection, and chart-download checks for the synthetic batch. This acceptance uses synthetic data and rules mode; real-data LLM validation is recorded separately.
+The container UI update was subsequently completed manually by the project owner. They confirmed a successful build, warehouse counts of 516 daily facts / 516 dates / 755 predictions, 10/10 demo cases, a healthy container, and a working UI answer on port 8001. The local `reports/http-smoke-8001.json` also records successful health, numerical consistency, write rejection, and chart-download checks for the synthetic batch. This acceptance uses synthetic data and rules mode; real-data LLM validation is recorded separately.
 
 For future updates that reuse existing synthetic inputs and processed data:
 
@@ -59,10 +59,10 @@ docker compose -f compose.demo.yaml up -d --wait api
 python scripts/smoke_http.py --url http://127.0.0.1:8001
 ```
 
-CI defines tests, image building, the synthetic pipeline, demo evaluation, and HTTP checks. The repository has not been pushed, so remote CI is unverified.
+CI defines tests, image building, the synthetic pipeline, demo evaluation, and HTTP checks. Check [GitHub Actions](https://github.com/xystl-labs/taxi-data-agent/actions) for remote run results; the local acceptance record does not establish that CI passed.
 
 ## Publication
 
-Do not commit coursework, raw or processed data, databases, models, reports, `.env`, `.venv`, or `.tools`. Publish only code, English documentation, configuration templates, lock files, tests, evaluation cases, and the synthetic generator. Git ignore rules do not protect already-tracked or force-added files.
+Do not commit coursework, raw or processed data, databases, models, reports, `.env`, `.venv`, or `.tools`. Publish only code, documentation, configuration templates, lock files, tests, evaluation cases, and the synthetic generator. Git ignore rules do not protect already-tracked or force-added files.
 
 No Git initialization, remote configuration, or push is performed without the user's publication confirmation. Review staged filenames and sizes before release. Follow the [release checklist](release-checklist.md) to publish an explicitly reviewed file set.

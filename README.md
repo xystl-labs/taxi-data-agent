@@ -1,12 +1,14 @@
 # Taxi Data Agent
 
-An analytics workspace for NYC taxi operations, built with PySpark, DuckDB, FastAPI, and LangGraph. Turn local Parquet files into audited daily metrics, evaluate revenue-trend baselines, and ask questions through an English-language Agent UI.
+Explore NYC taxi revenue, trends, and anomalies with a conversational data agent. Built with PySpark, DuckDB, FastAPI, and LangGraph, the platform brings together data processing, revenue trend modeling, and interactive analytics.
 
-## Open the workspace
+## Explore the data
 
 With the local service running, open **[http://127.0.0.1:8000](http://127.0.0.1:8000)**. The Docker synthetic-data demo uses **[http://127.0.0.1:8001](http://127.0.0.1:8001)**.
 
-The interface includes live dataset statistics, suggested questions, English answers, result tables, downloadable charts, a metric dictionary, and expandable SQL and execution details. Each question is independent; session history is for navigation, not model conversation memory. History and an optional service token remain in the current tab's memory and disappear on reload. The model provider key stays on the server.
+Start with a suggested question or ask your own. Explore dataset summaries, view results in tables, download charts, and look up metric definitions. Expand the SQL and execution details to see how an answer was produced.
+
+Each question is evaluated independently. Session history lets you revisit results, but it does not provide context for follow-up questions. History and an optional service token stay in the current tab's memory and are cleared on reload. The model provider key stays on the server.
 
 The frontend is packaged HTML, CSS, and JavaScript served by FastAPI. No Node build step, CDN, external fonts, or separate frontend process is required. Layout inspiration: [shadcn dashboard blocks](https://ui.shadcn.com/blocks/dashboard); the implementation is custom.
 
@@ -24,7 +26,7 @@ The frontend is packaged HTML, CSS, and JavaScript served by FastAPI. No Node bu
 
 The tuned model did not beat the fixed baseline. These are offline results on one time period, not production performance or financial impact. The original assignment's 129/151 result was separately reproduced; equal aggregate scores do not imply identical preprocessing or predictions. See the [model card](docs/model-card.md).
 
-Agent question wording was migrated to English with the UI. Current test and evaluation results, suite fingerprints, and historical results are recorded in [validation-summary.json](docs/validation-summary.json) and the [evaluation notes](docs/agent-evaluation.md). Development-suite scores are not general-language accuracy.
+Agent evaluation covers numerical answers, tool selection, date handling, and SQL safety. See the [evaluation notes](docs/agent-evaluation.md) for results and limitations, and [validation-summary.json](docs/validation-summary.json) for suite fingerprints and historical records. These development suites do not measure accuracy on arbitrary user questions.
 
 ## Architecture
 
@@ -37,7 +39,7 @@ flowchart LR
     G --> M[Chronological Spark ML evaluation]
     G --> W[(DuckDB)]
     M --> W
-    U[English Agent UI] --> A[FastAPI]
+    U[Agent UI] --> A[FastAPI]
     A --> P[LangGraph hybrid routing]
     P --> T[SQL / Trend / Anomaly / Chart / Dictionary]
     T --> W
@@ -53,7 +55,7 @@ Structured numbers are queried with SQL. The small metric dictionary uses lexica
 ```text
 configs/                 # Real-data and synthetic-demo configuration
 src/taxi_data_agent/      # ETL, models, warehouse, tools, Agent, API
-src/taxi_data_agent/static/ # Packaged English web interface
+src/taxi_data_agent/static/ # Web interface served by FastAPI
 scripts/                 # CLI, service launcher, synthetic data, smoke checks
 tests/                   # Synthetic unit and integration tests
 evaluations/             # Core (28), additional (12), and demo (10) cases
@@ -88,7 +90,7 @@ python scripts/serve.py
 
 Open the workspace at `http://127.0.0.1:8000`; API documentation remains at `/docs`. Each ETL creates a new batch and atomically updates `reports/latest.json`. Run training and warehousing in that order. Stop the service before replacing its warehouse. The service does not start Spark.
 
-### No-data-required demo
+### Demo with synthetic data
 
 ```bash
 python scripts/generate_demo.py
@@ -151,6 +153,6 @@ python scripts/run.py --agent-mode llm --suite additional evaluate
 python scripts/smoke_http.py
 ```
 
-Failed evaluation cases produce a nonzero command exit code. CI includes tests, a Docker build, and the synthetic pipeline, but remote CI cannot be reported as passed before the repository is pushed.
+Failed evaluation cases produce a nonzero command exit code. CI runs the tests, builds the Docker image, and checks the synthetic pipeline and HTTP endpoints. Check [GitHub Actions](https://github.com/xystl-labs/taxi-data-agent/actions) for the result of each commit.
 
-The original notebook and guide remain unchanged outside the project. Raw/processed data, databases, models, reports, credentials, and local environments are excluded from Git and Docker build context. Publication remains pending user confirmation. See the [portfolio draft](docs/portfolio.md), [data contract](docs/data-contract.md), [deployment record](docs/deployment.md), and [release checklist](docs/release-checklist.md).
+The original notebook and guide remain unchanged outside the project. Raw/processed data, databases, models, reports, credentials, and local environments are excluded from Git and Docker build context. See the [portfolio draft](docs/portfolio.md), [data contract](docs/data-contract.md), [deployment record](docs/deployment.md), and [release checklist](docs/release-checklist.md).

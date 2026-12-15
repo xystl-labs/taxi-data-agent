@@ -8,9 +8,9 @@ The Agent combines deterministic tool routing with optional OpenAI-compatible pl
 - `additional.json`: 12 additional development cases, originally fixed before their first live execution.
 - `demo.json`: 10 cases for the synthetic generator's deliberate missing date, with explicit `partial` and `no_data` expectations.
 
-All active prompts are now English. This wording change creates new suite fingerprints: previous scores describe the previous wording and are retained as history rather than silently relabeled as English results. Numerical SQL oracles and safety expectations are preserved. Development cases are not an independent blind benchmark or a universal accuracy estimate.
+Results are tied to the exact question set through suite fingerprints. Question wording was revised alongside the UI, so earlier scores are recorded separately. The expected SQL results and safety checks remain the same. These development cases are not an independent blind benchmark or a measure of accuracy on arbitrary questions.
 
-The English UI update passed 45 automated tests. Fresh English real-data runs passed 28/28 in rules mode, 28/28 in hybrid LLM mode, and 12/12 in the additional hybrid suite. Thirteen cases used initial model planning. Browser checks covered an English numerical answer, executed SQL, chart rendering, the dictionary, no-data handling, and desktop/mobile layouts. The project owner subsequently ran the updated English container demo and confirmed 10/10 cases and a working UI. The local HTTP report records all four smoke checks passing. These manual container confirmations are distinguished from agent-executed tests in the validation summary.
+Validation of the UI update included 45 passing automated tests. Real-data runs of the revised suites passed 28/28 in rules mode, 28/28 in hybrid LLM mode, and 12/12 in the additional hybrid suite. Thirteen cases used initial model planning. Browser checks covered a numerical answer, executed SQL, chart rendering, the dictionary, no-data handling, and desktop/mobile layouts. The project owner subsequently ran the updated container demo and confirmed 10/10 cases and a working UI. The local HTTP report records all four smoke checks passing. These manual container confirmations are distinguished from agent-executed tests in the validation summary.
 
 The evaluator checks status, route, numerical values, requested coverage, row counts, dictionary sources, and PNG signatures as applicable. Aliases may differ; expected values must still match, with a small floating-point tolerance. Any failed case makes the CLI exit nonzero.
 
@@ -22,7 +22,7 @@ Model-generated SQL may receive one repair after validation/execution failure. T
 
 ISO dates and named English months are parsed locally. Explicit user dates override model dates. Invalid/reversed dates are rejected; relative dates require an explicit reference range. Natural-language SQL receives trusted date predicates after allowlist validation. DuckDB remains read-only, with external access disabled.
 
-## Historical results before the English UI
+## Earlier evaluation runs
 
 The initial evaluator recorded 12/28, partly due to fixed-alias false negatives. A values-and-coverage evaluator and date constraints produced 24/28. Hybrid routing subsequently produced 28/28 core and 12/12 additional cases, with 13 cases actually calling model planning and zero live repair attempts. These are hybrid-system outcomes, not 40 independent model-only answers. Mock tests cover repair success, repeated rejection, provider outage, and no-repair paths.
 

@@ -3,8 +3,8 @@
 ## Ready locally
 
 - Modular ETL, quality rules, complete date calendars, causal features, model baselines, and DuckDB have been validated on the real input.
-- The English workspace and all data endpoints retain the intended authentication boundary.
-- 45 automated tests passed; English development suites passed 28/28 rules, 28/28 hybrid core, and 12/12 hybrid additional cases.
+- The web interface and all data endpoints retain the intended authentication boundary.
+- 45 automated tests passed; the current development suites passed 28/28 rules, 28/28 hybrid core, and 12/12 hybrid additional cases.
 - The owner completed the updated Docker demo: build, warehouse refresh, 10/10 demo evaluation, healthy startup, UI answer, and HTTP smoke checks.
 - Publication candidates were checked against Git ignore rules and local credential values; datasets, credentials, environments, model artifacts, and coursework were excluded.
 - Dependency consistency, Python lint/format, JavaScript syntax, and local documentation links were checked.

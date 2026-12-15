@@ -1,15 +1,15 @@
 # Portfolio and resume draft
 
-These statements refer to local measured outcomes. Public deployment and remote CI are not claimed. Agent development results must name the evaluated suite/version, especially after translating prompts into English.
+The following statements describe measured local results. Agent evaluation scores refer to specific development suites; they do not establish accuracy on arbitrary questions. Publishing the repository does not establish a production deployment or a passing CI run.
 
 ## Resume
 
 **Taxi Data Agent — Taxi Operations Analytics Platform**
 
-- Built a PySpark Raw–Silver–Gold pipeline over 67.7 million taxi records, producing auditable quality reports, input fingerprints, and 516 calendar days of analytics features.
-- Evaluated a Spark ML decision tree against majority, previous-day, and previous-week baselines with chronological splits; the fixed baseline achieved 85.43% accuracy and 0.8538 macro-F1 on 151 held-out days, while transparently reporting the weaker validation-selected model.
+- Built a PySpark Raw–Silver–Gold pipeline over 67.7 million taxi records, producing data quality reports, input fingerprints, and daily metrics and features across 516 calendar days.
+- Evaluated a Spark ML decision tree against majority, previous-day, and previous-week baselines with chronological splits; the fixed baseline achieved 85.43% accuracy and 0.8538 macro-F1 on 151 held-out days, compared with 78.81% accuracy for the validation-selected model.
 - Implemented DuckDB analytics, FastAPI endpoints, and a hybrid LangGraph workflow with restricted read-only SQL, bounded query repair, trend/anomaly analysis, charts, and versioned metric retrieval.
-- Built an English analytics UI with live dataset summaries, question history, evidence tables, chart downloads, and query trace inspection; packaged the workspace with Docker Compose and synthetic end-to-end checks.
+- Built an interactive analytics UI with live dataset summaries, question history, evidence tables, chart downloads, and SQL execution details; packaged the workspace with Docker Compose and synthetic end-to-end checks.
 
 Use the current [validation summary](validation-summary.json) for test and evaluation counts rather than freezing a changing count into the resume.
 

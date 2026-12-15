@@ -60,6 +60,6 @@ The independent assignment-reference run reproduced the 129/151 aggregate score.
 - Invalid times and nonfinite amounts are excluded; negative/high amounts are flagged and retained.
 - Decimal money, complete calendars, null-preserving features, and causal-window tests make semantics explicit.
 - Chronological validation and three simple baselines complement precision, recall, F1, and confusion matrices.
-- DuckDB, FastAPI, LangGraph, an English UI, and Docker make the result demonstrable without modifying coursework artifacts.
+- DuckDB, FastAPI, LangGraph, a web interface, and Docker make the result demonstrable without modifying coursework artifacts.
 
 Unknown source arrival delays, data completeness, and the absence of independent multi-period backtesting remain limitations.

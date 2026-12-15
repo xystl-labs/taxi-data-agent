@@ -1,4 +1,4 @@
-"""Validated tool plans with a reproducible English-language offline router."""
+"""Validated tool plans with deterministic local routing and optional model planning."""
 
 import calendar
 import re

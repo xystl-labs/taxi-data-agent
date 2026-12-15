@@ -1,4 +1,4 @@
-"""Versioned English metric definitions shared by the warehouse, API and retrieval."""
+"""Versioned metric definitions shared by the warehouse, API and retrieval."""
 
 DEFINITIONS = [
     {

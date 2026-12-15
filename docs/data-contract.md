@@ -50,7 +50,7 @@ TLC defines `total_amount` as the total charged to passengers, excluding cash ti
 | `fact_daily` | One day / `pickup_date` | Amount, trips, historical features, quality and anomaly metrics |
 | `fact_prediction` | Date × model / `(pickup_date, model)` | Test label, prediction, split |
 | `model_metrics` | Model / `model` | Evaluation JSON |
-| `metric_definitions` | Metric / `name` | English definitions, units, aliases |
+| `metric_definitions` | Metric / `name` | Metric definitions, units, aliases |
 | `pipeline_run` | Batch / `run_id` | Quality summary and provenance |
 
 Related dates come from the same Gold data. Primary keys are enforced; additional foreign keys are not. Model warmup days remain in daily facts. A warehouse rebuild writes a temporary database, replaces the destination atomically, and retains `.previous` for local recovery.
